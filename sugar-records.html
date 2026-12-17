@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dia Ease | Blood Sugar Records</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="sugar-page">
+
+    <header class="dashboard-header">
+        <h1>Dia Ease</h1>
+        <p>Your Health, Our Care</p>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main class="sugar-container">
+
+        <div class="sugar-heading">
+            <h2>Blood Sugar Records</h2>
+            <p>Keep track of your blood sugar readings.</p>
+        </div>
+
+        <form id="sugarForm" class="sugar-form">
+
+            <h3>Add New Reading</h3>
+
+            <label for="sugarLevel">Blood Sugar Level (mg/dL)</label>
+            <input type="number" id="sugarLevel"
+                   placeholder="Enter reading" min="1" required>
+
+            <label for="readingType">Reading Type</label>
+            <select id="readingType" required>
+                <option value="">Select reading type</option>
+                <option value="Fasting">Fasting</option>
+                <option value="Before Meal">Before Meal</option>
+                <option value="After Meal">After Meal</option>
+                <option value="Bedtime">Bedtime</option>
+            </select>
+
+            <label for="readingDate">Date</label>
+            <input type="date" id="readingDate" required>
+
+            <label for="readingTime">Time</label>
+            <input type="time" id="readingTime" required>
+
+            <label for="sugarNotes">Notes (Optional)</label>
+            <textarea id="sugarNotes"
+                      placeholder="Add any notes..."
+                      rows="3"></textarea>
+
+            <button type="submit" class="sugar-btn">
+                Save Reading
+            </button>
+
+            <p id="sugarMessage"></p>
+
+        </form>
+        <section class="sugar-chart">
+    <h3>Blood Sugar Trend</h3>
+    <p>Track your blood sugar levels over time.</p>
+
+    <canvas id="sugarChart"></canvas>
+</section>
+
+        <section class="sugar-history">
+            <h3>Reading History</h3>
+            <p>Your saved readings will appear here.</p>
+        </section>
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+<script src="script.js"></script>
+</body>
+</html>

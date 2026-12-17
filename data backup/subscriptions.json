@@ -1,0 +1,46 @@
+[
+  {
+    "userId": "1794492070764",
+    "subscription": {
+      "endpoint": "https://fcm.googleapis.com/fcm/send/fvHbu0TUOQ0:APA91bE520AXDGgk13XZcC1evupTxnf0kKaY20RWrRa3qyxoD4m6LAjw7DpUlEMTptBNu6kWoy5sa5KqVBFCbKNKDqQKBmp69vq5fjFecRREHMsJ-jBkppPbTQM0bPmqrQlXx4pSdRU2",
+      "expirationTime": null,
+      "keys": {
+        "p256dh": "BGpQND-sNARI_d-leMkYAQyMl8r-MgBLyb3r1n3eo7LRrRYibyVgCzXYdTYYtE8vMCqYuOI9n7xntxrwVpC1aIs",
+        "auth": "jJJcCoyZ1DnzMm4g5Ps24w"
+      }
+    }
+  },
+  {
+    "userId": "1794925496662",
+    "subscription": {
+      "endpoint": "https://fcm.googleapis.com/fcm/send/feAkO-TmYOE:APA91bFdSOOuR-9DUipFMNuPQBll4VFnK9HpYXwLu2a45RjNtf4Ng_y3NMrsX6tMzn-DJiuz4YQuwMUuaJ5XfKGLOlk_dJYYQVNuDT7l30WpFU_EGd9BO-aHGQCVcto41KfrxtDqTPcD",
+      "expirationTime": null,
+      "keys": {
+        "p256dh": "BGjWuWLiFfnng_BrWlNGFcDch1EDHY5pWhWLThJhx4oitfNBIK0aqwsCvmoYkerM-zvauhmzknIsjajxvqCRpxA",
+        "auth": "t1RCMHqVDaSNv9d7EY-onQ"
+      }
+    }
+  },
+  {
+    "userId": "1794492070764",
+    "subscription": {
+      "endpoint": "https://fcm.googleapis.com/fcm/send/f662eherU-I:APA91bFt3YosXVX6CTJoxGNpgOL0XsGHQJpHPO-UI8z3QgWWkPvPkMLSC1IC2Hdq7Vk6rrSsrD3xjyTI2tnEdIS2_SMfK2yEDxUMUhDRiVbjQbcO5TlHnqn3Hyy211n9dEcSTNffIIzY",
+      "expirationTime": null,
+      "keys": {
+        "p256dh": "BEdX-3KfPrTLx6YOBkfRSqhP66xPA8SEXleEy9PDxWnqmYHI-97Pqi3DY0ZS5tePNxS-3orBnJmO9-UVinzaUBE",
+        "auth": "qefCU06RLfvQ7sxehteVqw"
+      }
+    }
+  },
+  {
+    "userId": "1794492070764",
+    "subscription": {
+      "endpoint": "https://fcm.googleapis.com/fcm/send/d3Yk-PzENTc:APA91bFko33YSA5Sp5ju8UD6N5WvgowAcDFKsNBaecN2lbcxJYrn1bcjAsJWrnD7SPp3rI696qiJ0jNDZE3fOTjTJ5qwe-aYGlFSSZYzAEXAaYp-VkYWAOzJ6JAGCk9h99qwmUFjoomx",
+      "expirationTime": null,
+      "keys": {
+        "p256dh": "BKGPAYYOPkf77rsmyKqROfqGAFZEdBlIr80XLIeF5-SbhF0DXMd6FbPVMYu0J4Kc2vV1ys5ztTbXd3U-HxLiAq4",
+        "auth": "BOIBb7jMDv4bjUcl8cZb0A"
+      }
+    }
+  }
+]

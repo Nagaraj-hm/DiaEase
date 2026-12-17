@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dia Ease Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="chatbot-page">
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Dia Ease</h1>
+            <p>Your Health, Our Care</p>
+        </div>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main class="chatbot-container">
+
+        <section class="chatbot-heading">
+            <h2>Dia Ease Assistant 🤖</h2>
+            <p>Ask general questions about diabetes care and healthy habits.</p>
+        </section>
+
+       
+<section class="chat-box">
+
+    <label class="chat-consent">
+        <input type="checkbox" id="healthConsent">
+        Allow Dia Ease to share my health records with Gemini
+        to answer my questions.
+    </label>
+
+    <div class="chat-messages" id="chatMessages">
+        <div class="bot-message">
+            Hello! 👋 Welcome to Dia Ease. How can I help you today?
+        </div>
+    </div>
+
+    <form class="chat-input-area" id="chatForm">
+
+        <input
+            type="text"
+            id="userMessage"
+            placeholder="Type your message..."
+            required
+        >
+
+        <button type="submit">Send</button>
+
+    </form>
+
+</section>
+
+
+        <p class="chatbot-note">
+            Note: This chatbot provides general information only.
+            It does not replace advice from a healthcare professional.
+        </p>
+
+    </main>
+
+
+<script>
+    const chatForm = document.getElementById("chatForm");
+    const userMessage = document.getElementById("userMessage");
+    const chatMessages = document.getElementById("chatMessages");
+    const healthConsent = document.getElementById("healthConsent");
+    const consentLabel = document.querySelector(".chat-consent");
+
+healthConsent.addEventListener("change", function () {
+    if (this.checked) {
+        setTimeout(() => {
+            consentLabel.style.display = "none";
+        }, 1000);
+    }
+});
+
+    chatForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const message = userMessage.value.trim();
+
+        if (message === "") return;
+
+        // Check health data consent
+        if (!healthConsent.checked) {
+            alert("Please allow health data sharing with Gemini before sending your question.");
+            return;
+        }
+
+        // Display user's message
+        const userDiv = document.createElement("div");
+        userDiv.className = "user-message";
+        userDiv.textContent = message;
+        chatMessages.appendChild(userDiv);
+
+        // Display temporary loading message
+        const botDiv = document.createElement("div");
+        botDiv.className = "bot-message";
+        botDiv.textContent = "Thinking... 🤖";
+        chatMessages.appendChild(botDiv);
+
+        userMessage.value = "";
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 60000);
+
+        try {
+            const response = await fetch("/api/chatbot", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: message,
+                    consent: healthConsent.checked
+                }),
+                signal: controller.signal
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+    throw new Error(result.message || "Gemini is temporarily unavailable.");
+}
+
+            botDiv.textContent = result.reply || "Sorry, I couldn't generate a response.";
+
+        } catch (error) {
+
+            botDiv.textContent = error.name === "AbortError"
+    ? "Gemini is taking too long to respond. Please try again."
+    : error.message;
+
+            const retryButton = document.createElement("button");
+            retryButton.textContent = "Retry";
+            retryButton.type = "button";
+
+            retryButton.style.marginTop = "10px";
+            retryButton.style.padding = "8px 18px";
+            retryButton.style.background = "#087f70";
+            retryButton.style.color = "white";
+            retryButton.style.border = "none";
+            retryButton.style.borderRadius = "8px";
+            retryButton.style.cursor = "pointer";
+
+            retryButton.addEventListener("click", function () {
+                userDiv.remove();
+                botDiv.remove();
+                userMessage.value = message;
+                chatForm.requestSubmit();
+            });
+
+            botDiv.appendChild(document.createElement("br"));
+            botDiv.appendChild(retryButton);
+
+        } finally {
+            clearTimeout(timeoutId);
+        }
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    });
+</script>
+
+
+  
+</body>
+</html>

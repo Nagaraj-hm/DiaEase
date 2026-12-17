@@ -1,0 +1,237 @@
+[
+  {
+    "id": "1794207095438",
+    "fullName": "dise",
+    "email": "dise@gmail.com",
+    "mobile": "912354677767",
+    "password": "$2b$10$AVKWiM68LtBg55MsV6sy6.pYX6cmxF36hRgi7WxqzMm5TNNcc/XtW"
+  },
+  {
+    "id": "1794207717646",
+    "fullName": "NAG",
+    "email": "dise1@gmail.com",
+    "mobile": "7676307523",
+    "password": "$2b$10$JQEcIXA9FkUz7/6HOMyBw.NtfrmaBpVcSD3vwKcYPofMbyfeq09qG"
+  },
+  {
+    "id": "1794492070764",
+    "fullName": "nag",
+    "email": "dse23@gmail.com",
+    "mobile": "9988776655",
+    "password": "$2b$10$Sjfbtmr0ZMHbCpP7QS01heuuaCg9SNI70vmxnCUUmIaXea53XP71O",
+    "profile": {
+      "fullName": "Nagaraj",
+      "age": "21",
+      "diabetesType": "Type 1",
+      "medicine": "paracetomol-1 tablet daily",
+      "routine": "Morning walk, balanced meals, regular water breaks, and 8 hours of sleep"
+    },
+    "reminders": [
+      {
+        "id": "1795278015177",
+        "medicineName": "paracetomol",
+        "dosage": "1 tablet daily",
+        "reminderTimes": [
+          "21:52"
+        ],
+        "frequency": "As prescribed"
+      },
+      {
+        "id": "1795278052681",
+        "medicineName": "dolo 650",
+        "dosage": "1 tablet daily",
+        "reminderTimes": [
+          "21:51"
+        ],
+        "frequency": "Once a day"
+      },
+      {
+        "id": "1795616784932",
+        "medicineName": "Insulin",
+        "dosage": "1 tablet daily",
+        "reminderTimes": [
+          "20:00"
+        ],
+        "frequency": "Once a day"
+      },
+      {
+        "id": "1797487000864",
+        "medicineName": "Insulin",
+        "dosage": "1 tablet daily",
+        "reminderTimes": [
+          "11:27"
+        ],
+        "frequency": "Twice a day"
+      },
+      {
+        "id": "1797491117203",
+        "medicineName": "Insulin",
+        "dosage": "1/2 daily",
+        "reminderTimes": [
+          "12:36"
+        ],
+        "frequency": "Twice a day"
+      }
+    ],
+    "sugarRecords": [
+      {
+        "id": "1795616876717",
+        "sugarLevel": "125",
+        "readingType": "Before Meal",
+        "readingDate": "2026-07-20",
+        "readingTime": "08:30",
+        "sugarNotes": ""
+      },
+      {
+        "id": "1795616927673",
+        "sugarLevel": "123",
+        "readingType": "After Meal",
+        "readingDate": "2026-07-30",
+        "readingTime": "20:30",
+        "sugarNotes": ""
+      },
+      {
+        "id": "1796840943589",
+        "sugarLevel": "120",
+        "readingType": "Before Meal",
+        "readingDate": "2026-12-09",
+        "readingTime": "08:00",
+        "sugarNotes": ""
+      }
+    ]
+  },
+  {
+    "id": "1794925496662",
+    "fullName": "Diase",
+    "email": "dise67@gmail.com",
+    "mobile": "9998887776",
+    "password": "$2b$10$EfubaJ0EL/y74t430MXnVe5eQ.594499RLAS9cP1c1CruWfZSZVp.",
+    "profile": {
+      "fullName": "Virat kohli",
+      "age": "30",
+      "diabetesType": "Type 2",
+      "medicine": "paracetomol\ndolo 650",
+      "routine": "Morning walk, balanced meals, regular water breaks, and 8 hours of sleep"
+    },
+    "reminders": [
+      {
+        "id": "1794925780890",
+        "medicineName": "paracetomol",
+        "dosage": "Sample medicine - 1 tablet daily",
+        "reminderTime": "08:00",
+        "frequency": "Once a day"
+      },
+      {
+        "id": "1795009588120",
+        "medicineName": "paracetomol",
+        "dosage": "Sample medicine - 1 tablet daily",
+        "reminderTimes": [
+          "08:00",
+          "01:00",
+          "20:00"
+        ],
+        "frequency": "Three times a day"
+      },
+      {
+        "id": "1795009826980",
+        "medicineName": "Dolo 650",
+        "dosage": "1/2 Daily",
+        "reminderTimes": [
+          "11:00",
+          "21:00",
+          "00:00"
+        ],
+        "frequency": "Twice a day"
+      }
+    ]
+  },
+  {
+    "id": "1795283104245",
+    "fullName": "Nagaraj H.M",
+    "email": "hmnagaraj67@gmail.com",
+    "mobile": "9353821365",
+    "password": "$2b$10$bmgGhU5SEw7LeWE7hPXu..rmF26Z5hUZ5sWT578Lr2gMmv3XpRSgi",
+    "passwordResetToken": "11261d3dd3a1a9693914e08bbc99218f1cbbe96466f044f623ec71f4ece2c6c1",
+    "passwordResetExpires": 1795358641490,
+    "reminders": [
+      {
+        "id": "1795445966956",
+        "medicineName": "Metformin",
+        "dosage": "500 mg",
+        "reminderTimes": [
+          "08:30",
+          "20:30"
+        ],
+        "frequency": "Twice a day"
+      },
+      {
+        "id": "1795446105943",
+        "medicineName": "Glimepiride",
+        "dosage": "1 mg",
+        "reminderTimes": [
+          "00:00",
+          "20:32"
+        ],
+        "frequency": "Once a day"
+      },
+      {
+        "id": "1795446230042",
+        "medicineName": "Sitagliptin",
+        "dosage": "100mg",
+        "reminderTimes": [
+          "20:34"
+        ],
+        "frequency": "Once a day"
+      },
+      {
+        "id": "1797486796660",
+        "medicineName": "paracetomol",
+        "dosage": "1/2 Daily",
+        "reminderTimes": [
+          "11:24"
+        ],
+        "frequency": "Once a day"
+      }
+    ],
+    "sugarRecords": [
+      {
+        "id": "1795442531693",
+        "sugarLevel": "120",
+        "readingType": "Fasting",
+        "readingDate": "2026-02-08",
+        "readingTime": "08:00",
+        "sugarNotes": ""
+      },
+      {
+        "id": "1795443079707",
+        "sugarLevel": "95",
+        "readingType": "Fasting",
+        "readingDate": "2026-08-18",
+        "readingTime": "08:00",
+        "sugarNotes": ""
+      },
+      {
+        "id": "1795446331212",
+        "sugarLevel": "120",
+        "readingType": "Fasting",
+        "readingDate": "2026-08-10",
+        "readingTime": "08:30",
+        "sugarNotes": ""
+      }
+    ],
+    "profile": {
+      "fullName": "Virat kohli",
+      "age": "38",
+      "diabetesType": "Type 1",
+      "medicine": "1. Metformin\nCommon diabetes medicine\n- Strength: 500 mg\n- Purpose: Helps control blood sugar.\n- Sample reminder: After breakfast\n- Frequency: As prescribed\n2. Glimepiride\n- Strength: 1 mg\n- Purpose: Helps the pancreas release insulin.\n- Sample reminder: Before breakfast\n- Frequency: As prescribed\n3. Sitagliptin\n- Strength: 100 mg\n- Purpose: Helps regulate blood sugar.\n- Sample reminder: Morning\n- Frequency: As prescribed\n4. Teneligliptin\n- Strength: 20 mg\n- Purpose: Helps control blood glucose.\n- Sample reminder: Morning\n- Frequency: As prescribed\n5. Insulin\n- Type: Different types available\n- Purpose: Helps the body regulate blood sugar.\n- Sample reminder: As prescribed\n- Frequency: Depends on insulin type and prescription.",
+      "routine": "Drink enough water.\nAvoid smoking.\nLimit added sugar.\nCheck your feet regularly.\nTake medicines exactly as prescribed.\nMonitor blood glucose according to your care pla"
+    }
+  },
+  {
+    "id": "1796835606004",
+    "fullName": "G J Yashwanth",
+    "email": "yashwanthgj206@gmail.com",
+    "mobile": "7204659570",
+    "password": "$2b$10$Q34cC0Vq9.afDALcmjcFze/ZUnaMo.r8szSlSooTnyORBGIFFdrzu"
+  }
+]

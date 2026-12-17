@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dia Ease | User Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="profile-page">
+
+    <header class="dashboard-header">
+        <h1>Dia Ease</h1>
+        <p>Your Health, Our Care</p>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main class="profile-container">
+
+        <div class="profile-heading">
+            <h2>My Health Profile</h2>
+            <p>Keep your personal and health details updated.</p>
+        </div>
+
+        <form id="profileForm" class="profile-form">
+
+            <h3>Personal Information</h3>
+
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName"
+                   placeholder="Enter your full name" required>
+
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age"
+                   placeholder="Enter your age" min="1" max="120" required>
+
+            <h3>Health Information</h3>
+
+            <label for="diabetesType">Diabetes Type</label>
+            <select id="diabetesType" name="diabetesType" required>
+                <option value="">Select diabetes type</option>
+                <option value="Type 1">Type 1</option>
+                <option value="Type 2">Type 2</option>
+                <option value="Gestational">Gestational</option>
+                <option value="Other">Other</option>
+                <option value="Not diagnosed">Not diagnosed</option>
+            </select>
+
+            <label for="medicine">Medicine Details</label>
+            <textarea id="medicine" name="medicine"
+                      placeholder="Enter medicine name and prescribed details"
+                      rows="4"></textarea>
+
+            <label for="routine">Daily Routine</label>
+            <textarea id="routine" name="routine"
+                      placeholder="Describe your daily routine"
+                      rows="4"></textarea>
+
+            <button type="submit" class="profile-btn">
+                Save Profile
+            </button>
+
+            <p id="profileMessage"></p>
+
+        </form>
+
+    </main>
+<script src="auth.js"></script>
+</body>
+</html>

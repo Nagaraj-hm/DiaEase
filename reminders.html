@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dia Ease | Medicine Reminders</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="reminder-page">
+
+    <header class="dashboard-header">
+        <h1>Dia Ease</h1>
+        <p>Your Health, Our Care</p>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main class="reminder-container">
+
+        <div class="reminder-heading">
+            <h2>Medicine Reminders</h2>
+            <p>Organize your medicine schedule.</p>
+        </div>
+
+        <form id="reminderForm" class="reminder-form">
+
+            <h3>Add a Medicine Reminder</h3>
+
+            <label for="medicineName">Medicine Name</label>
+            <input type="text" id="medicineName"
+                   placeholder="Enter medicine name" required>
+
+            <label for="dosage">Dosage</label>
+            <input type="text" id="dosage"
+                   placeholder="As prescribed by your doctor">
+
+            <label for="reminderTime1">First Reminder Time</label>
+<input type="time" id="reminderTime1" required>
+
+<label for="reminderTime2">Second Reminder Time</label>
+<input type="time" id="reminderTime2">
+
+<label for="reminderTime3">Third Reminder Time</label>
+<input type="time" id="reminderTime3">
+    
+
+            <label for="frequency">Frequency</label>
+            <select id="frequency" required>
+                <option value="">Select frequency</option>
+                <option>Once a day</option>
+                <option>Twice a day</option>
+                <option>Three times a day</option>
+                <option>As prescribed</option>
+            </select>
+
+            <button type="submit" class="reminder-btn">
+                Add Reminder
+            </button>
+
+            <p id="reminderMessage"></p>
+            <button type="button" id="enableNotifications">
+    Enable Medicine Notifications
+</button>
+
+        </form>
+        <section class="reminder-list">
+    <h3>My Medicine Schedule</h3>
+    <div id="reminderList"></div>
+</section>
+
+    </main>
+    
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js")
+            .then(function () {
+                console.log("Dia Ease notification service ready!");
+            })
+            .catch(function (error) {
+                console.error("Service worker error:", error);
+            });
+    });
+}
+</script>
+<div id="medicineAlarm" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; color:white; text-align:center; padding-top:150px;">
+    <h1>🔔 MEDICINE TIME!</h1>
+    <h2 id="alarmMedicineName"></h2>
+    <button onclick="stopMedicineAlarm()" style="padding:15px 35px; font-size:20px; background:red; color:white; border:none; border-radius:10px;">
+        STOP ALARM
+    </button>
+</div>
+
+<audio id="medicineAlarmSound" loop>
+    <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+</audio>
+
+<script src="auth.js"></script>
+</body>
+</html>

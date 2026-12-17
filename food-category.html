@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dia Ease | Food Category</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="food-page">
+
+<header class="dashboard-header">
+    <h1>Dia Ease</h1>
+    <p>Your Health, Our Care</p>
+    <a href="dashboard.html">Back to Dashboard</a>
+</header>
+
+<main class="food-category-container">
+
+    <h2 id="categoryTitle">Healthy Food Suggestions</h2>
+
+    <p class="category-description" id="categoryDescription"></p>
+
+    <div class="food-category-grid" id="foodGrid"></div>
+
+    <div class="food-category-note">
+        <strong>💚 Healthy Reminder:</strong>
+        Choose balanced portions and avoid adding excess sugar.
+        Individual food choices and portion sizes may vary depending
+        on your health needs. Follow your healthcare professional's advice.
+    </div>
+
+    <div class="food-category-back">
+        <a href="food.html">← Back to Food Suggestions</a>
+    </div>
+
+</main>
+
+<script>
+const categories = {
+    breakfast: {
+        title: "🍳 Healthy Breakfast",
+        description: "Balanced breakfast ideas to start your day.",
+        cards: [
+            {
+                title: "Breakfast Ideas",
+                items: [
+                    "Vegetable oats",
+                    "Moong dal chilla",
+                    "Idli with sambar",
+                    "Vegetable omelette",
+                    "Ragi dosa",
+                    "Millet upma",
+                    "Besan chilla",
+                    "Vegetable poha",
+                    "Whole wheat vegetable sandwich",
+                    "Plain dosa with sambar"
+                ]
+            }
+        ]
+    },
+
+    lunch: {
+        title: "🍛 Healthy Lunch",
+        description: "Balanced lunch ideas for everyday meals.",
+        cards: [
+            {
+                title: "Lunch Ideas",
+                items: [
+                    "Vegetable salad",
+                    "Dal with measured rice",
+                    "Chapati with vegetables",
+                    "Curd without added sugar",
+                    "Brown rice with dal",
+                    "Ragi mudde with sambar",
+                    "Jowar roti with vegetable curry",
+                    "Vegetable khichdi",
+                    "Chana masala with chapati",
+                    "Grilled fish with vegetables"
+                ]
+            }
+        ]
+    },
+
+    dinner: {
+        title: "🌙 Healthy Dinner",
+        description: "Simple and balanced dinner suggestions.",
+        cards: [
+            {
+                title: "Dinner Ideas",
+                items: [
+                    "Vegetable soup",
+                    "Chapati with dal",
+                    "Mixed vegetable curry",
+                    "Grilled paneer",
+                    "Ragi dosa with chutney",
+                    "Vegetable khichdi",
+                    "Palak paneer with chapati",
+                    "Millet roti with vegetable curry",
+                    "Moong dal soup",
+                    "Grilled chicken with vegetables"
+                ]
+            }
+        ]
+    },
+
+    snacks: {
+        title: "🥜 Healthy Snacks",
+        description: "Snack ideas to enjoy in suitable portions.",
+        cards: [
+            {
+                title: "Snack Ideas",
+                items: [
+                    "Roasted chana",
+                    "A small portion of nuts",
+                    "Sprouts salad",
+                    "Unsweetened curd",
+                    "Boiled chickpeas",
+                    "Steamed corn in moderate portions",
+                    "Cucumber and carrot sticks",
+                    "Peanut sundal",
+                    "Boiled green gram",
+                    "Roasted makhana",
+                    "Paneer cubes",
+                    "Homemade vegetable soup"
+                ]
+            }
+        ]
+    },
+
+    "fruits-vegetables": {
+        title: "🥦 Fruits & Vegetables",
+        description: "Include a variety of fruits and vegetables in balanced portions.",
+        cards: [
+            {
+                title: "Fruits",
+                items: [
+                    "Apple",
+                    "Guava",
+                    "Orange",
+                    "Papaya",
+                    "Pear",
+                    "Sweet lime (mosambi)",
+                    "Kiwi",
+                    "Strawberries",
+                    "Watermelon",
+                    "Pomegranate",
+                    "Plum",
+                    "Peach"
+                ]
+            },
+            {
+                title: "Vegetables",
+                items: [
+                    "Spinach",
+                    "Broccoli",
+                    "Cauliflower",
+                    "Carrot",
+                    "Beans",
+                    "Cucumber",
+                    "Bitter gourd",
+                    "Bottle gourd",
+                    "Ridge gourd",
+                    "Cabbage",
+                    "Brinjal",
+                    "Lady's finger (okra)",
+                    "Drumstick",
+                    "Radish",
+                    "Capsicum",
+                    "Tomato",
+                    "Pumpkin",
+                    "Snake gourd",
+                    "Fenugreek leaves",
+                    "Amaranth leaves"
+                ]
+            }
+        ]
+    },
+
+    protein: {
+        title: "🥚 Protein Foods",
+        description: "Protein options that can be included in balanced meals.",
+        cards: [
+            {
+                title: "Protein Options",
+                items: [
+                    "Eggs",
+                    "Dal and lentils",
+                    "Paneer",
+                    "Fish",
+                    "Skinless chicken",
+                    "Sprouts",
+                    "Chickpeas",
+                    "Green gram (moong)",
+                    "Black beans",
+                    "Tofu",
+                    "Unsweetened Greek yogurt",
+                    "Soybeans",
+                    "Peanuts",
+                    "Almonds",
+                    "Walnuts"
+                ]
+            }
+        ]
+    }
+};
+
+const params = new URLSearchParams(window.location.search);
+const category = params.get("category");
+const selected = categories[category];
+
+const titleElement = document.getElementById("categoryTitle");
+const descriptionElement = document.getElementById("categoryDescription");
+const grid = document.getElementById("foodGrid");
+
+if (!selected) {
+
+    titleElement.textContent = "Category Not Found";
+    descriptionElement.textContent =
+        "Please return and choose a food category.";
+
+} else {
+
+    titleElement.textContent = selected.title;
+    descriptionElement.textContent = selected.description;
+
+    selected.cards.forEach(card => {
+
+        const article = document.createElement("article");
+        article.className = "food-category-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = card.title;
+
+        const list = document.createElement("ul");
+
+        card.items.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            list.appendChild(li);
+        });
+
+        article.appendChild(heading);
+        article.appendChild(list);
+
+        grid.appendChild(article);
+    });
+}
+</script>
+
+</body>
+</html>

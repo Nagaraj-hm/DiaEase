@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Dia Ease</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+<div class="auth-layout">
+
+    <!-- LEFT BRANDING SECTION -->
+    <section class="auth-visual">
+
+        <div class="brand">
+            <div class="brand-symbol">♥</div>
+            <div>
+                <h1>Dia<span>Ease</span></h1>
+                <p>FOR CARE AND CONTROL</p>
+            </div>
+        </div>
+
+        <div class="visual-content">
+            <span class="eyebrow">YOUR HEALTH COMPANION</span>
+
+            <h2>
+                Better Care.<br>
+                Healthier Living.
+            </h2>
+
+            <p>
+                Take charge of your daily diabetes care
+                with simple tools designed to support
+                your health journey.
+            </p>
+
+            <div class="visual-features">
+                <div>✓ Track your blood sugar</div>
+                <div>✓ Organize medicine reminders</div>
+                <div>✓ Explore healthy food choices</div>
+            </div>
+        </div>
+
+        <div class="visual-footer">
+            Your journey to better health starts here.
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT REGISTRATION SECTION -->
+    <section class="auth-form-section">
+
+        <div class="register-card">
+
+            <div class="mobile-brand">Dia<span>Ease</span></div>
+
+            <div class="form-heading">
+                <span class="form-label">GET STARTED</span>
+                <h2>Create your account</h2>
+                <p>Enter your details to join Dia Ease.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age"
+                        placeholder="Enter your age"
+                        min="1" max="120" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                        placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+    <label for="mobile">Mobile Number</label>
+    <input type="tel" id="mobile"
+           placeholder="Enter your mobile number"
+           required>
+</div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                        placeholder="Minimum 8 characters"
+                        minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                        placeholder="Enter password again"
+                        minlength="8" required>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Create Account →
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <div class="form-bottom">
+                Already have an account?
+                <a href="login.html">Sign in</a>
+            </div>
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+            <p class="privacy-note">
+                Your health journey deserves thoughtful care.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="auth.js"></script>
+
+</body>
+</html>

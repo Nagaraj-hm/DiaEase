@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Dia Ease</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-brand">
+            <h1>Dia Ease</h1>
+            <h2>Your Health, Our Care</h2>
+            <p>
+                Manage your diabetes care with ease.
+                Stay healthy, stay informed and never
+                miss your medicines.
+            </p>
+        </div>
+
+        <div class="login-card">
+            <h2>Welcome Back!</h2>
+            <p class="login-subtitle">Login to your account</p>
+
+            <form id="loginForm">
+
+                <label for="mobile">Mobile Number</label>
+                <input
+                    type="tel"
+                    id="mobile"
+                    name="mobile"
+                    placeholder="Enter 10-digit mobile number"
+                    pattern="[6-9][0-9]{9}"
+                    maxlength="10"
+                    inputmode="numeric"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <div class="login-options">
+                    <label>
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+                    <a href="#" id="forgotPassword">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+
+            <p class="register-link">
+                Don't have an account?
+                <a href="register.html">Register</a>
+            </p>
+
+            <a href="index.html" class="home-link">
+                Back to Home
+            </a>
+        </div>
+
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+document.getElementById("forgotPassword").addEventListener("click", async function(event) {
+    event.preventDefault();
+
+    const email = prompt("Enter your registered email address:");
+
+    if (!email) return;
+
+    try {
+        const response = await fetch("/api/forgot-password", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email: email.trim() })
+        });
+
+        const data = await response.json();
+        alert(data.message);
+
+    } catch (error) {
+        alert("Unable to send reset link. Please try again.");
+    }
+});
+</script>
+</body>
+</html>
