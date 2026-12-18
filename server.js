@@ -22,6 +22,7 @@ const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
 const webpush = require("web-push");
 const nodemailer = require("nodemailer");
+const { spawn } = require("child_process");
 const mailTransporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
@@ -35,8 +36,130 @@ mailTransporter.verify()
 
 // Prevent duplicate medicine alarms
 const sentAlarms = new Set();
+const sentEmailAlarms = new Set();
+const sentWindowsAlarms = new Set();
 
-const app = express();
+// Windows medicine alarm
+
+function playWindowsAlarm(reminder, scheduledTime) {
+
+    const medicine = Buffer.from(
+        String(reminder.medicineName || "Medicine")
+    ).toString("base64");
+
+    const dosage = Buffer.from(
+        String(reminder.dosage || "As prescribed")
+    ).toString("base64");
+
+    const time = Buffer.from(
+        String(scheduledTime || "Not specified")
+    ).toString("base64");
+
+    const alarmCommand = `
+        Add-Type -AssemblyName System.Windows.Forms
+        Add-Type -AssemblyName System.Drawing
+
+        $medicine = [Text.Encoding]::UTF8.GetString(
+            [Convert]::FromBase64String('${medicine}')
+        )
+
+        $dosage = [Text.Encoding]::UTF8.GetString(
+            [Convert]::FromBase64String('${dosage}')
+        )
+
+        $time = [Text.Encoding]::UTF8.GetString(
+            [Convert]::FromBase64String('${time}')
+        )
+
+        $form = New-Object Windows.Forms.Form
+        $form.Text = "Dia Ease Medicine Reminder"
+        $form.Size = New-Object Drawing.Size(440, 300)
+        $form.StartPosition = "CenterScreen"
+        $form.TopMost = $true
+        $form.FormBorderStyle = "FixedDialog"
+        $form.MaximizeBox = $false
+
+        $title = New-Object Windows.Forms.Label
+        $title.Text = "Dia Ease Medicine Reminder"
+        $title.Font = New-Object Drawing.Font("Segoe UI", 16, [Drawing.FontStyle]::Bold)
+        $title.Location = New-Object Drawing.Point(25, 20)
+        $title.Size = New-Object Drawing.Size(370, 35)
+        $form.Controls.Add($title)
+
+        $details = New-Object Windows.Forms.Label
+        $details.Text = "It's time to take $medicine. Dosage: $dosage. Scheduled time: $time"
+        
+        $details.Font = New-Object Drawing.Font("Segoe UI", 11)
+        $details.Location = New-Object Drawing.Point(25, 75)
+        $details.Size = New-Object Drawing.Size(370, 85)
+        $form.Controls.Add($details)
+
+        $button = New-Object Windows.Forms.Button
+        $button.Text = "Stop Alarm"
+        $button.Location = New-Object Drawing.Point(125, 185)
+        $button.Size = New-Object Drawing.Size(170, 40)
+        $button.BackColor = [Drawing.Color]::FromArgb(190, 50, 50)
+        $button.ForeColor = [Drawing.Color]::White
+        $button.FlatStyle = "Flat"
+        $button.Font = New-Object Drawing.Font("Segoe UI", 11, [Drawing.FontStyle]::Bold)
+        $form.Controls.Add($button)
+
+        $player = New-Object System.Media.SoundPlayer(
+            'C:\\Windows\\Media\\Windows Notify System Generic.wav'
+        )
+
+        $form.Add_Shown({
+            $player.PlayLooping()
+        })
+
+        $button.Add_Click({
+            $player.Stop()
+            $form.Close()
+        })
+
+        $form.Add_FormClosing({
+            $player.Stop()
+        })
+
+        [void]$form.ShowDialog()
+        $player.Stop()
+        $player.Dispose()
+    `;
+
+    const encodedCommand = Buffer
+        .from(alarmCommand, "utf16le")
+        .toString("base64");
+
+    const alarmProcess = spawn(
+        "powershell.exe",
+        [
+            "-NoProfile",
+            "-STA",
+            "-EncodedCommand",
+            encodedCommand
+        ],
+        {
+            detached: false,
+            stdio: ["ignore", "ignore", "pipe"],
+            windowsHide: false
+        }
+    );
+
+    alarmProcess.stderr.on("data", (data) => {
+        console.error("Windows alarm error:", data.toString());
+    });
+
+    alarmProcess.on("error", (error) => {
+        console.error("Windows alarm error:", error.message);
+    });
+
+    alarmProcess.on("close", (code) => {
+        console.log("Windows alarm process exited with code:", code);
+    });
+
+    console.log("Dia Ease Windows medicine reminder started.");
+}
+
 // Dia Ease Push Notification Configuration
 const VAPID_PUBLIC_KEY = "BMzmdoONqD45CYeb0QSV4MqI98QH5PTiH7STdlRJ-AqW1r61gg8_xwi8T3QX1ZZkA4zqSpH1KLqjcfmG4aIRhOI";
 
@@ -48,11 +171,15 @@ webpush.setVapidDetails(
     VAPID_PRIVATE_KEY
 );
 const PORT = 3000;
+const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(__dirname));
+// Track active Dia Ease website sessions
+const activeWebsiteUsers = new Map();
 
+// Receive website activity heartbeat
 app.use(session({
     secret: "dia-ease-secret-key",
     resave: false,
@@ -62,6 +189,18 @@ app.use(session({
         maxAge: 24 * 60 * 60 * 1000
     }
 }));
+
+
+// Receive website activity heartbeat
+app.post("/api/website-status", (req, res) => {
+    if (!req.session.userId) {
+        return res.sendStatus(401);
+    }
+
+    activeWebsiteUsers.set(req.session.userId, Date.now());
+
+    res.sendStatus(200);
+});
 
 function readUsers() {
     if (!fs.existsSync(usersFile)) {
@@ -74,6 +213,7 @@ function readUsers() {
 function saveUsers(users) {
     fs.writeFileSync(usersFile, JSON.stringify(users, null, 2));
 }
+
 function readSubscriptions() {
     if (!fs.existsSync(subscriptionsFile)) {
         fs.writeFileSync(subscriptionsFile, "[]");
@@ -88,9 +228,6 @@ function saveSubscriptions(subscriptions) {
         JSON.stringify(subscriptions, null, 2)
     );
 }
-
-
-// Registration
 
 // Registration
 app.post("/api/register", async (req, res) => {
@@ -1020,113 +1157,170 @@ function getIndiaDateTime() {
     };
 }
 
-
 // Check medicine alarms every 15 seconds
 
-// Check medicine alarms every 15 seconds
+let alarmCheckRunning = false;
+
 async function checkMedicineAlarms() {
-    const { date, time } = getIndiaDateTime();
+    if (alarmCheckRunning) return;
 
-    const users = await User.find({});
-    const subscriptions = await Subscription.find({});
+    alarmCheckRunning = true;
 
-    for (const user of users) {
-        const reminders = user.reminders || [];
-
-        for (const reminder of reminders) {
-            if (!Array.isArray(reminder.reminderTimes)) {
-                continue;
-            }
-
-            if (!reminder.reminderTimes.includes(time)) {
-                continue;
-            }
-
-            const alarmKey =
-                `${date}-${time}-${user.id}-${reminder.id}`;
-
-            if (sentAlarms.has(alarmKey)) {
-                continue;
-            }
-
-            const userSubscriptions = subscriptions.filter(
-                item => item.userId === user.id
-            );
-
-            if (userSubscriptions.length === 0) {
-                continue;
-            }
-
-    
-let notificationSent = false;
-
-for (const item of userSubscriptions) {
     try {
-        await webpush.sendNotification(
-            item.subscription,
-            JSON.stringify({
-                title: "Dia Ease Medicine Reminder",
-                body: `It's time to take ${reminder.medicineName}.`
-            })
-        );
+        const { date, time } = getIndiaDateTime();
 
-        notificationSent = true;
+        const users = await User.find({});
+        const subscriptions = await Subscription.find({});
 
-        console.log(
-            `Medicine alarm sent: ${reminder.medicineName}`
-        );
+        for (const user of users) {
+            const reminders = user.reminders || [];
+
+            for (const reminder of reminders) {
+
+                if (!Array.isArray(reminder.reminderTimes)) continue;
+                if (!reminder.reminderTimes.includes(time)) continue;
+
+                const alarmKey =
+                    `${date}-${time}-${user.id}-${reminder.id}`;
+
+                // Check whether Dia Ease website is active
+                const lastActivity =
+                    activeWebsiteUsers.get(String(user.id)) || 0;
+
+                const websiteIsActive =
+                    Date.now() - lastActivity < 30000;
+
+                // 1. Windows sound when website is closed
+                if (
+                    !websiteIsActive &&
+                    !sentWindowsAlarms.has(alarmKey)
+                ) {
+                    playWindowsAlarm(reminder, time);
+                    sentWindowsAlarms.add(alarmKey);
+
+                    console.log(
+                        `Windows alarm started: ${reminder.medicineName}`
+                    );
+                }
+
+                // 2. Email when website is closed
+                if (
+                    !websiteIsActive &&
+                    user.email &&
+                    !sentEmailAlarms.has(alarmKey)
+                ) {
+                    try {
+                        await mailTransporter.sendMail({
+                            from: process.env.GMAIL_USER,
+                            to: user.email,
+                            subject: "Dia Ease - Medicine Reminder",
+                            text: `Hello ${user.fullName || "User"},
+
+It's time to take your medicine.
+
+Medicine: ${reminder.medicineName}
+Dosage: ${reminder.dosage}
+Scheduled time: ${time}
+
+Please follow your prescribed instructions.
+
+Regards,
+Dia Ease Team`
+                        });
+
+                        sentEmailAlarms.add(alarmKey);
+
+                        console.log(
+                            `Medicine reminder email sent to ${user.email}`
+                        );
+
+                    } catch (error) {
+                        console.error(
+                            "Medicine reminder email error:",
+                            error.message
+                        );
+                    }
+                }
+
+                // 3. Browser push notifications
+                if (sentAlarms.has(alarmKey)) continue;
+
+                const userSubscriptions = subscriptions.filter(
+                    item => item.userId === user.id
+                );
+
+                let notificationSent = false;
+
+                for (const item of userSubscriptions) {
+                    try {
+                        await webpush.sendNotification(
+                            item.subscription,
+                            JSON.stringify({
+                                title: "Dia Ease Medicine Reminder",
+                                body: `It's time to take ${reminder.medicineName}.`
+                            })
+                        );
+
+                        notificationSent = true;
+
+                        console.log(
+                            `Medicine notification sent: ${reminder.medicineName}`
+                        );
+
+                    } catch (error) {
+                        console.error("Push notification error:", error);
+
+                        if (
+                            error.statusCode === 410 ||
+                            error.statusCode === 404
+                        ) {
+                            await Subscription.deleteOne({
+                                _id: item._id
+                            });
+
+                            console.log("Expired subscription removed.");
+                        }
+                    }
+                }
+
+                if (notificationSent) {
+                    sentAlarms.add(alarmKey);
+                }
+            }
+        }
 
     } catch (error) {
-        console.error("Push notification error:", error);
+        console.error("Alarm scheduler error:", error);
 
-        if (
-            error.statusCode === 410 ||
-            error.statusCode === 404
-        ) {
-            try {
-                await Subscription.deleteOne({
-                    _id: item._id
-                });
-
-                console.log(
-                    "Expired push subscription removed from MongoDB."
-                );
-
-            } catch (deleteError) {
-                console.error(
-                    "Unable to remove expired subscription:",
-                    deleteError
-                );
-            }
-        }
+    } finally {
+        alarmCheckRunning = false;
     }
 }
 
-if (notificationSent) {
-    sentAlarms.add(alarmKey);
-}
-
-// Close the surrounding loops and checkMedicineAlarms function
-        }
-    }
-}
 
 // Start server only after MongoDB connects
+
 async function startServer() {
     try {
+        // Connect to MongoDB first
         await connectDB();
 
+        // Start Dia Ease server
         app.listen(PORT, () => {
             console.log(
                 `Dia Ease server running at http://localhost:${PORT}`
             );
 
+            console.log("Medicine reminder scheduler started.");
+
+            // Check reminders every 15 seconds
             setInterval(() => {
                 checkMedicineAlarms().catch(error => {
                     console.error("Alarm scheduler error:", error);
                 });
             }, 15000);
 
+            // Check reminders immediately when server starts
             checkMedicineAlarms().catch(error => {
                 console.error("Alarm scheduler error:", error);
             });

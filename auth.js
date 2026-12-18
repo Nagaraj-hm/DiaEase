@@ -515,3 +515,11 @@ if (enableNotificationsButton) {
 
     updateButton();
 }
+// Dia Ease website activity heartbeat
+setInterval(() => {
+    fetch("/api/website-status", {
+        method: "POST"
+    }).catch(error => {
+        console.error("Website status error:", error);
+    });
+}, 10000);
